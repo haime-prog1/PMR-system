@@ -1,41 +1,28 @@
 # PMR-system
 
-Digital Procurement Monitoring Report (PMR) for the Procurement Section.
+The Procurement Monitoring Report workbook, digitalized: the same columns and dropdowns, file attachments, workbook upload, and Excel export in the PMR layout.
 
-- **Plan:** [docs/PLAN.md](docs/PLAN.md)
-- **Deployment (on-prem, Google login):** [docs/deployment.md](docs/deployment.md)
-- **Reference lists file format:** [docs/reference-lists-format.md](docs/reference-lists-format.md)
+- What it does: [docs/PLAN.md](docs/PLAN.md)
+- Installing on the server: [docs/deployment.md](docs/deployment.md)
 
-> This repository contains code and documentation only. Real procurement data, list values, workbooks and uploaded files must never be committed (see `.gitignore` and PLAN §12).
+> Code only. No PMR data, workbooks or uploaded files are stored in this repository.
 
-## Local development
+## Run locally
 
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r backend/requirements.txt
 cd backend
-export DJANGO_DEBUG=1            # uses SQLite locally; set POSTGRES_* to use PostgreSQL
+export DJANGO_DEBUG=1
 python manage.py migrate
-python manage.py setup_roles
-python manage.py load_reference_lists fixtures/sample_reference_lists.json   # synthetic data
 python manage.py createsuperuser
 python manage.py runserver
 ```
 
-Google login needs `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `GOOGLE_ALLOWED_DOMAINS`. Without them, use `/admin/` with the superuser.
+Sign in at http://127.0.0.1:8000/admin/local-login/ and use **Upload workbook** to load a PMR file.
 
 ## Tests
 
 ```bash
 cd backend && DJANGO_DEBUG=1 python manage.py test
 ```
-
-## Status
-
-- [x] Phase 0: project setup, Google login (domain-restricted), roles, reference lists (RA 9184 + RA 12009 modes), audit history, on-prem Docker deployment, CI
-- [ ] Phase 1: core procurement register
-- [ ] Phase 2: bids and awards
-- [ ] Phase 3: attachments
-- [ ] Phase 4: migration of existing workbook
-- [ ] Phase 5: reports
-- [ ] Phase 6: alerts and go-live

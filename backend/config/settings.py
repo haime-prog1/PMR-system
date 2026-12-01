@@ -50,8 +50,7 @@ INSTALLED_APPS = [
     "allauth.account",
     "allauth.socialaccount",
     "allauth.socialaccount.providers.google",
-    "simple_history",
-    "apps.core",
+    "apps.pmr",
 ]
 
 MIDDLEWARE = [
@@ -63,7 +62,6 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "allauth.account.middleware.AccountMiddleware",
-    "simple_history.middleware.HistoryRequestMiddleware",
 ]
 
 ROOT_URLCONF = "config.urls"
@@ -103,7 +101,7 @@ else:
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.sqlite3",
-            "NAME": BASE_DIR / "db.sqlite3",
+            "NAME": env("DJANGO_SQLITE_PATH", BASE_DIR / "db.sqlite3"),
         }
     }
 
@@ -135,6 +133,12 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # --- Authentication: Google login restricted to the agency's domain(s) ---
 LOGIN_URL = "account_login"
+
+# Shown in the title of exported reports (not stored in the repository).
+AGENCY_NAME = env("AGENCY_NAME", "")
+MAX_ATTACHMENT_MB = int(env("MAX_ATTACHMENT_MB", "25"))
+FILE_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024
+DATA_UPLOAD_MAX_NUMBER_FIELDS = 5000
 LOGIN_REDIRECT_URL = "home"
 ACCOUNT_LOGOUT_REDIRECT_URL = "account_login"
 
@@ -148,7 +152,7 @@ SOCIALACCOUNT_ONLY = True  # no local sign-up / password login through allauth
 SOCIALACCOUNT_AUTO_SIGNUP = True
 SOCIALACCOUNT_LOGIN_ON_GET = False
 SOCIALACCOUNT_EMAIL_AUTHENTICATION = False
-SOCIALACCOUNT_ADAPTER = "apps.core.auth_adapter.DomainRestrictedSocialAccountAdapter"
+SOCIALACCOUNT_ADAPTER = "apps.pmr.auth_adapter.DomainRestrictedSocialAccountAdapter"
 SOCIALACCOUNT_PROVIDERS = {
     "google": {
         "APP": {

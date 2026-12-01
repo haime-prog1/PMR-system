@@ -1,0 +1,11 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}<div class="breadcrumbs"><a href="{% url 'admin:pmr_record_changelist' %}">PMR records</a> › Export</div>{% endblock %}
+{% block content %}
+<p>Downloads an Excel file with two sheets in the workbook layout: <strong>PMR Internal</strong> (all columns) and
+<strong>PMR</strong> (GPPB format), with Completed and Ongoing sections and their totals.</p>
+<p>To export only some records, filter the record list, tick the rows and use the action <em>Export selected to Excel</em>.</p>
+<form method="get">
+  {{ form.as_p }}
+  <input type="submit" value="Download Excel">
+</form>
+{% endblock %}

@@ -10,5 +10,6 @@
     {% if redirect_field_value %}<input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}">{% endif %}
     <button type="submit">Sign in with Google</button>
   </form>
+  <p class="muted" style="margin-top:24px;font-size:.85rem"><a href="{% url 'local_login' %}">Administrator password sign-in</a></p>
 </div>
 {% endblock %}

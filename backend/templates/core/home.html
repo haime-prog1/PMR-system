@@ -1,9 +1,0 @@
-{% extends "base.html" %}
-{% block content %}
-<div class="card">
-  <h1>Welcome</h1>
-  <p class="muted">Signed in as {{ user.email }}{% if roles %} · {{ roles|join:", " }}{% endif %}</p>
-  <p>The procurement register, attachments and reports will appear here as each phase is delivered.</p>
-  {% if user.is_staff %}<p><a class="btn" href="{% url 'admin:index' %}">Manage reference lists and users</a></p>{% endif %}
-</div>
-{% endblock %}

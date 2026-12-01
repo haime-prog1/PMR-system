@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Awaiting access · Digital PMR{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Awaiting access</h1>
+  <p>You are signed in as {{ user.email }}, but you have not been given access yet.</p>
+  <p class="muted">Ask the administrator to add you to the <strong>Editor</strong> or <strong>Viewer</strong> group.</p>
+</div>
+{% endblock %}
