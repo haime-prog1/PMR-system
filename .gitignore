@@ -1,0 +1,22 @@
+# Never commit real procurement data
+*.xlsx
+*.xlsm
+*.xls
+*.ods
+*.csv
+*.sql
+*.dump
+*.sqlite3
+/data/
+/media/
+/uploads/
+/imports/
+
+# Secrets
+.env
+.env.*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
