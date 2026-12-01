@@ -11,12 +11,19 @@
 /media/
 /uploads/
 /imports/
+backend/media/
+backups/
 
 # Secrets
 .env
 .env.*
+!.env.example
+deploy/certs/
+*.pem
+*.key
 
-# Python
+# Python / local
 __pycache__/
 *.pyc
 .venv/
+backend/staticfiles/

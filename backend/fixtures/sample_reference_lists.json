@@ -1,0 +1,34 @@
+{
+  "_comment": "SYNTHETIC SAMPLE ONLY. Real lists live outside the repository. Format: docs/reference-lists-format.md",
+  "units": [
+    {"code": "UNIT-A", "name": "Sample Unit A"},
+    {"code": "UNIT-B", "name": "Sample Unit B"}
+  ],
+  "employees": [
+    {"full_name": "Sample Person One", "unit": "UNIT-A", "email": "person.one@example.org"},
+    {"full_name": "Sample Person Two", "unit": "UNIT-B"}
+  ],
+  "procurement_modes": [
+    {"name": "Sample Bidding Mode", "legal_basis": "RA9184", "section": "X.1", "requires_bidding_stages": true, "is_alternative": false},
+    {"name": "Sample Bidding Mode", "legal_basis": "RA12009", "section": "Y.1", "requires_bidding_stages": true, "is_alternative": false,
+     "equivalent": {"name": "Sample Bidding Mode", "legal_basis": "RA9184"}},
+    {"name": "Sample Small-Value Mode", "legal_basis": "RA9184", "section": "X.2", "requires_rfq": true},
+    {"name": "Sample Small-Value Mode", "legal_basis": "RA12009", "section": "Y.2", "requires_rfq": true,
+     "equivalent": {"name": "Sample Small-Value Mode", "legal_basis": "RA9184"}}
+  ],
+  "twg_categories": [{"label": "Sample Category 1"}, {"label": "Sample Category 2"}],
+  "internal_funds": [{"label": "FUND-1"}, {"label": "FUND-2"}],
+  "fund_sources": [{"label": "Sample Source of Funds"}],
+  "pap_codes": [{"code": "PAP-000", "description": "Sample PAP"}],
+  "remark_options": [
+    {"label": "Sample remark: awarded", "implies_status": "AWARDED"},
+    {"label": "Sample remark: failed", "implies_status": "FAILED"},
+    {"label": "Sample remark: other", "allows_free_text": true}
+  ],
+  "stages": [{"label": "Sample Stage 1"}, {"label": "Sample Stage 2"}],
+  "document_types": [
+    {"code": "DOC1", "name": "Sample Document 1",
+     "required_for_modes": [{"name": "Sample Small-Value Mode", "legal_basis": "RA9184"}, {"name": "Sample Small-Value Mode", "legal_basis": "RA12009"}]},
+    {"code": "DOC2", "name": "Sample Document 2"}
+  ]
+}

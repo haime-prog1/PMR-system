@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Sign-in not allowed · Digital PMR{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Sign-in not allowed</h1>
+  <p>Only verified agency Google Workspace accounts can use this system.</p>
+  <p><a href="{% url 'account_login' %}">Try another account</a></p>
+</div>
+{% endblock %}

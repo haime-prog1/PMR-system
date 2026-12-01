@@ -193,11 +193,24 @@ All reports accept filters (as-of date, unit, mode, fund, status). Every export 
 
 ---
 
-## 9. Decisions needed before build
+## 9. Decisions
 
-1. **RA 9184 vs RA 12009 (NGPA) mode labels:** keep both, or map everything to NGPA?
-2. **Hosting:** on-prem, government cloud, or Google Workspace?
-3. **Login:** local accounts or Google Workspace SSO?
+### Decided
+1. **Mode labels: keep both RA 9184 and RA 12009 (NGPA).**
+   - Each mode stores its legal basis. The same name can exist under both laws.
+   - Each NGPA mode can be linked to its RA 9184 counterpart (`equivalent`), so indicators can be shown per law or combined.
+   - Retired modes are set inactive; they stay on old records but leave the dropdowns.
+2. **Hosting: on-prem.**
+   - Docker Compose (PostgreSQL, Django/gunicorn, nginx with TLS, nightly backup) on an agency server.
+   - Uploaded files are stored on the server and downloaded only through permission-checked views.
+   - See `docs/deployment.md`.
+3. **Login: Google.**
+   - Google Workspace sign-in, restricted to the agency domain. The e-mail domain, Google's hosted-domain claim and verified status are all checked.
+   - New users land on "Awaiting access" until an Admin assigns a role.
+   - One local superuser is kept for break-glass access to `/admin/`.
+   - The server needs outbound HTTPS to Google and a DNS name, which may be internal-only.
+
+### Still open
 4. **GPPB template:** which PMR template version must the export match?
 5. **PR intake:** do end-users submit PRs in the system, or does Procurement encode everything?
 6. **APP data:** is the APP available in a structured file? Indicator 1 needs it.

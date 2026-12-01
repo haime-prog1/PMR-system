@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load socialaccount %}
+{% block title %}Sign in · Digital PMR{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Sign in</h1>
+  <p class="muted">Use your agency Google account.</p>
+  <form method="post" action="{% provider_login_url 'google' %}">
+    {% csrf_token %}
+    {% if redirect_field_value %}<input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}">{% endif %}
+    <button type="submit">Sign in with Google</button>
+  </form>
+</div>
+{% endblock %}
