@@ -27,3 +27,7 @@ __pycache__/
 *.pyc
 .venv/
 backend/staticfiles/
+
+# PMR backups
+PMR_backup_*.json
+*.json
